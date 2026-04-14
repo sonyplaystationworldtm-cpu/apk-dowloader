@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APK Downloader</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #121212;
+            color: white;
+            margin-top: 100px;
+        }
+
+        input {
+            width: 300px;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .app {
+            background: white;
+            color: black;
+            padding: 15px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 15px;
+        }
+
+        img {
+            width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Bienvenue sur APK Downloader 👋</h1>
+
+    <input id="search" type="text" placeholder="Rechercher une application...">
+    <br>
+    <button onclick="rechercher()">Rechercher</button>
+
+    <p>🔒 Téléchargement recommandé via les sites officiels</p>
+
+    <div id="resultats"></div>
+
+    <script>
+    let apps = {
+        "whatsapp": {
+            nom: "WhatsApp",
+            desc: "Messagerie",
+            officiel: "https://www.whatsapp.com/download",
+            img: "https://via.placeholder.com/80"
+        },
+        "spotify": {
+            nom: "Spotify",
+            desc: "Musique",
+            officiel: "https://www.spotify.com/download",
+            img: "https://via.placeholder.com/80"
+        },
+        "youtube": {
+            nom: "YouTube",
+            desc: "Vidéos",
+            officiel: "https://www.youtube.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "snapchat": {
+            nom: "Snapchat",
+            desc: "Réseau social",
+            officiel: "https://www.snapchat.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "instagram": {
+            nom: "Instagram",
+            desc: "Photos",
+            officiel: "https://www.instagram.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "tiktok": {
+            nom: "TikTok",
+            desc: "Vidéos",
+            officiel: "https://www.tiktok.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "discord": {
+            nom: "Discord",
+            desc: "Chat",
+            officiel: "https://discord.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "netflix": {
+            nom: "Netflix",
+            desc: "Films et séries",
+            officiel: "https://www.netflix.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "roblox": {
+            nom: "Roblox",
+            desc: "Jeux",
+            officiel: "https://www.roblox.com",
+            img: "https://via.placeholder.com/80"
+        },
+        "car parking": {
+            nom: "Car Parking Multiplayer",
+            desc: "Jeu de voiture",
+            officiel: "https://play.google.com/store",
+            img: "https://via.placeholder.com/80"
+        }
+    };
+
+    function rechercher() {
+        let recherche = document.getElementById("search").value.toLowerCase();
+        let resultats = document.getElementById("resultats");
+
+        let resultatTrouve = "";
+
+        for (let key in apps) {
+            if (key.includes(recherche)) {
+                let app = apps[key];
+                resultatTrouve += `
+                <div class="app">
+                    <img src="${app.img}">
+                    <h2>${app.nom}</h2>
+                    <p>${app.desc}</p>
+                    <a href="${app.officiel}">🔒 Site officiel</a><br>
+                    <a href="https://www.apkmirror.com/">📦 APKMirror</a>
+                </div>
+                `;
+            }
+        }
+
+        if (resultatTrouve === "") {
+            resultats.innerHTML = "❌ Rien trouvé";
+        } else {
+            resultats.innerHTML = resultatTrouve;
+        }
+    }
+    </script>
+
+</body>
+</html>
